@@ -9,6 +9,10 @@ function search(query, page)
       search = query,
       per_page = "10",
       page = tostring(page),
+      -- The projects endpoint has no relevance order; recency is the
+      -- default and puts zero-star personal repos on top. Star count is
+      -- the source's own popularity signal, descending.
+      order_by = "star_count",
     },
   })
   if res.status ~= 200 then error("gitlab: http " .. res.status) end
