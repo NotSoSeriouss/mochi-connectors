@@ -2,10 +2,9 @@
 -- Paging is offset-based: page N -> sroffset (N-1)*10.
 function search(query, page)
   page = page or 1
+  -- Connector-defined setting (09-settings); the contract default
+  -- (en) covers an unset value.
   local lang = mochi.config("lang")
-  if lang == nil or lang == "" then
-    lang = "en"
-  end
   local res = mochi.fetch("https://" .. lang .. ".wikipedia.org/w/api.php", {
     query = {
       action = "query",
@@ -42,7 +41,10 @@ return {
   homepage = "https://www.wikipedia.org",
   description = "Free encyclopedia connector via the MediaWiki API.",
   settings = {
-    { key = "lang", label = "Wikipedia language (en, it, de, …)" },
+    { key = "lang", label = "Wikipedia language", type = "options", default = "en",
+      values = { "en", "de", "fr", "it", "es", "pt", "nl", "ru", "ja", "zh", "ko",
+                 "ar", "hi", "tr", "el", "pl", "sv", "cs", "ro", "hu", "bg", "sr",
+                 "hr", "sk", "sl", "fi", "da", "no", "uk", "he", "fa", "th", "id", "vi" } },
   },
   max_results = 10,
   timeout = 5,
