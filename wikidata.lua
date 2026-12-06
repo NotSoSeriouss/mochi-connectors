@@ -33,6 +33,9 @@ return {
   homepage = "https://www.wikidata.org",
   description = "Entities from Wikidata, the free knowledge base.",
   max_results = 10,
+  -- wbsearchentities has no page parameter: one shot only, or page 2
+  -- would repeat page 1 verbatim.
+  max_pages = 1,
   timeout = 5,
   settings = {
     {
