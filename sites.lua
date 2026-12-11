@@ -67,6 +67,9 @@ return {
   -- would repeat page 1 verbatim.
   max_pages = 1,
   timeout = 8,
+  -- The two requests (search + batched claims) are one logical operation;
+  -- the global per-(connector, host) window would gap them 3s for nothing.
+  rate = 0,
   settings = {
     {
       key = "lang",
